@@ -30,7 +30,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$transbank = Transbank::environment('notProduction!');
+$transbank = Transbank::make('notProduction!');
 ``` 
 
 Sin embargo, cuando uses el ambiente de producción, deberás suministrar tus propias credenciales de Webpay y Onepay, dependiendo de qué quieras usar en tu aplicación.
@@ -397,9 +397,7 @@ Específicamente, las excepciones en este paquete se lanzarán cuando ocurran er
 
 Si existe una excepción del paquete Transbank SDK oficial, también se anexará para que no pierdas la pista.
 
-> Por defecto, este paquete no usa [error_log()](http://php.net/manual/es/function.error-log.php). Es deber de tu aplicación configurar cómo reportará y guardará las excepciones para que puedas ver después qué pasó. 
-
-> El servicio de Webpay en el Transbank SDK oficial **no lanza Exceptions**. Este paquete se encargará de tirar una excepción genérica cuando ocurra algún error en este servicio.
+> Por defecto, este paquete no usa [error_log()](http://php.net/manual/es/function.error-log.php). Si necesitas logear cosas, [usa el Logger incluido](#registro-de-transacciones-logger).  
 
 ---
 

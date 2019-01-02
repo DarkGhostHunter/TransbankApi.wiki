@@ -37,7 +37,7 @@ namespace App;
 use DarkGhostHunter\TransbankApi\Transbank;
 use App;
 
-$patpass = Transbank::environment('integration')->patpass();
+$patpass = Transbank::make('integration')->patpass();
 
 // Crea la subscripción, pero no la envíes todavía
 $subscription = $patpass->makeSubscription([
@@ -107,7 +107,7 @@ Esto te puede ser útil, por ejemplo, para revisar en última instancia si hay s
 use Transbank\Werapper\Transbank;
 use App\Database\Subscription;
 
-$patpass = Transbank::environment('integration')->patpass();
+$patpass = Transbank::make('integration')->patpass();
 
 $token = $request->input('token_ws');
 

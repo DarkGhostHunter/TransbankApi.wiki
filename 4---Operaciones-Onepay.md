@@ -40,7 +40,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$transbank = Transbank::environment('integration');
+$transbank = Transbank::make('integration');
 
 $transbank->setDefaults('onepay', [
     'channel'               => 'mobile', 
@@ -49,7 +49,7 @@ $transbank->setDefaults('onepay', [
     'appScheme'             => 'my-app://onepay/result',
 ]);
 
-$onepay = Transbank::environment('integration')->onepay();
+$onepay = Transbank::make('integration')->onepay();
 ```
 
 Por supuesto, esto lo puedes sobrescribir cuando realices la transacción.
@@ -318,7 +318,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$onepay = Transbank::environment('integration')->onepay();
+$onepay = Transbank::make('integration')->onepay();
 
 // Crea el Carro
 $cart = $onepay->makeCart([
@@ -439,7 +439,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$onepay = Transbank::environment('integration')->onepay();
+$onepay = Transbank::make('integration')->onepay();
 
 // Confirma la transacción
 $result = $onepay->getResult([

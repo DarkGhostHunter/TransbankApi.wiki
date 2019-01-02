@@ -116,7 +116,7 @@ use DarkGhostHunter\TransbankApi\Transbank;
 use DarkGhostHunter\TransbankApi\Webpay;
 use App;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $transaction = $webpay->makeNormal([
     'sessionId' => 'client-session-id-88',
@@ -169,7 +169,7 @@ Si necesitas realizar estos procesos por separado, por ejemplo para verificar si
 
 use App\Database\BuyOrder;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $token = App::request()->input('token_ws');
 
@@ -220,7 +220,7 @@ namespace App;
 use DarkGhostHunter\TransbankApi\Transbank;
 use App;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $transaction = $webpay->makeMallNormal([
     'sessionId' => 'alpha-session-1',
@@ -262,7 +262,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $transaction = $webpay->makeMallNormal([
     'sessionId' => 'alpha-session-1',
@@ -293,7 +293,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $transaction = $webpay->confirmMallTransaction(
     App::request()->input('token_ws')
@@ -368,7 +368,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $defer = $webpay->createDefer([
     'sessionId' => 'client-session-id-88',
@@ -403,7 +403,7 @@ namespace App;
 use DarkGhostHunter\TransbankApi\Transbank;
 use App\Database\Order;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 // Consige la transacción desde Webpay
 $transaction = $webpay->confirmTransaction(
@@ -437,7 +437,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $transaction = $webpay->makeCapture([
     'authorizationCode' => 1213,
@@ -506,7 +506,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $nullify = $webpay->makeNullify([
     'authorizationCode' => 136178,
@@ -566,7 +566,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $result = $webpay->createRegistration([
     'username' => 'Commerce_username',
@@ -591,7 +591,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $result = $webpay->createRegistration([
     'username' => 'username.1',
@@ -620,7 +620,7 @@ use App\Http\Request;
 use App\Cookie\UserCookie;
 use App\Database\Database;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $registration = $webpay->confirmRegistration(Request::get('token'));
 
@@ -662,7 +662,7 @@ use DarkGhostHunter\TransbankApi\Transbank;
 use App\Cookie\UserCookie;
 use App\Database\Database;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 // Identificaremos el Usuario en nuestra aplicación y obtendremos la
 // información pertinente
@@ -706,7 +706,7 @@ use App\Cookie\UserCookie;
 use App\Database\Database;
 use \Datetime;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $userId = UserCookie::getUserId();
     
@@ -762,7 +762,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 $reverse = $webpay->makeReverseCharge([
     'buyOrder' => 20202020120001001,
@@ -815,7 +815,7 @@ use DarkGhostHunter\TransbankApi\Transbank;
 use App\Cookie\UserCookie;
 use App\Database\Database;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 // Identifiquemos el Usuario en nuestro sistema
 $userId = UserCookie::getUserId();    
@@ -894,7 +894,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 // Creamos la transacción
 $reverse = $webpay->makeReverseMall([
@@ -937,7 +937,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 // Creamos la transacción
 $nullify = $webpay->makeNullifyMall([
@@ -990,7 +990,7 @@ namespace App;
 
 use DarkGhostHunter\TransbankApi\Transbank;
 
-$webpay = Transbank::environment('integration')->webpay();
+$webpay = Transbank::make('integration')->webpay();
 
 // Creamos la transacción
 $reverse = $webpay->makeReverseNullifyMall([
