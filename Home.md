@@ -12,8 +12,6 @@
 
 ## Introducción
 
-Este wrapper encapsula el [Transbank SDK Oficial](https://github.com/TransbankDevelopers/transbank-sdk-php) para que programar sea mucho más coherente, fluido y fácil de usar y entender. Además, lo hace compatible con [Dependency Injection](https://es.lmgtfy.com/?q=dependency+injection).
-
 Esta documentación también explica cómo funciona Webpay, Onepay, y Patpass, por si te sientes perdido en algún momento. Lo único que no explica son las variables, para ello deberás ver la [documentación oficial de Transbank](https://www.transbankdevelopers.cl/referencia). 
 
 ## Consejos
